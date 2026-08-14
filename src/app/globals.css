@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #0757a5;
-  --color-brand-dark: #06345f;
-  --color-brand-light: #eaf4fc;
-  --color-surface: #f5f7f9;
-  --color-ink: #10202d;
-  --color-muted: #59636d;
+  /* Stone / ink / brass — a premium architecture & hospitality palette. */
+  --color-brand: #a9812c;
+  --color-brand-dark: #7c5e22;
+  --color-brand-light: #f1e7d2;
+  --color-surface: #f3efe7;
+  --color-ink: #14130f;
+  --color-muted: #6e6a60;
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
+  --font-display: var(--font-fraunces);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-fade-in: fade-in 0.6s ease forwards;
+  --animate-draw: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  --animate-pulse-ring: pulse-ring 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes fade-up {
     from {
@@ -33,6 +36,26 @@
       opacity: 1;
     }
   }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
 }
 
 html {
@@ -44,13 +67,13 @@ html {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97];
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97] bg-brand text-white shadow-sm hover:bg-brand-dark hover:shadow-md;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97] bg-ink text-white shadow-sm hover:bg-brand hover:shadow-md;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97] border border-ink/15 text-ink hover:border-brand hover:text-brand;
   }
   .btn-white {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97] bg-white text-brand hover:bg-brand-light;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.97] bg-white text-ink hover:bg-brand-light hover:text-brand-dark;
   }
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.24em] text-brand;
@@ -58,7 +81,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: #fffdf9;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -81,6 +104,49 @@ body {
 [data-reveal][data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Variant used for the méthode timeline connector: draws left-to-right
+   instead of fading up. */
+[data-reveal].draw-line {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-reveal].draw-line[data-visible="true"] {
+  transform: scaleX(1);
+}
+
+/* Cursor-tracked spotlight sheen — adapted from React Bits' SpotlightCard
+   for a light, warm-toned surface instead of a dark one. */
+.card-spotlight {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    480px circle at var(--mouse-x) var(--mouse-y),
+    rgba(169, 129, 44, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card-spotlight:hover::before,
+.card-spotlight:focus-within::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

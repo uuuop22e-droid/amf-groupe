@@ -13,7 +13,7 @@ const footerNav = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/5 bg-[#06345F] text-white">
+    <footer className="border-t border-black/5 bg-ink text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
           <div className="md:col-span-2">

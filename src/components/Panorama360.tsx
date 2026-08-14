@@ -200,7 +200,7 @@ export default function Panorama360({
           >
             <span className="relative flex h-3.5 w-3.5 items-center justify-center">
               <span className="absolute h-full w-full animate-ping rounded-full bg-white/70" />
-              <span className="relative h-2.5 w-2.5 rounded-full border border-white/90 bg-white/90 shadow-[0_0_0_3px_rgba(7,87,165,0.35)]" />
+              <span className="relative h-2.5 w-2.5 rounded-full border border-white/90 bg-white/90 shadow-[0_0_0_3px_rgba(169,129,44,0.35)]" />
             </span>
             <span
               className={clsx(

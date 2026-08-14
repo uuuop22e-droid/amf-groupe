@@ -82,7 +82,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/devis"
-              className="hidden sm:inline-flex items-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-dark hover:shadow-md active:scale-[0.98]"
+              className="hidden sm:inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand hover:shadow-md active:scale-[0.98]"
             >
               Demander un devis
             </Link>
@@ -127,7 +127,7 @@ export default function Header() {
           })}
           <Link
             href="/devis"
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3.5 text-base font-semibold text-white"
+            className="mt-8 inline-flex items-center justify-center rounded-full bg-ink px-6 py-3.5 text-base font-semibold text-white"
           >
             Demander un devis
           </Link>
