@@ -3,7 +3,15 @@ import type { MetadataRoute } from "next";
 const siteUrl = "https://www.amf-groupe.be";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/services", "/entreprise", "/methode", "/contact", "/devis"];
+  const routes = [
+    "",
+    "/services",
+    "/entreprise",
+    "/realisations",
+    "/methode",
+    "/contact",
+    "/devis",
+  ];
 
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,

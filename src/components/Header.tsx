@@ -57,10 +57,7 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-9">
             {navLinks.map((link) => {
-              const active =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
+              const active = pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
@@ -114,10 +111,7 @@ export default function Header() {
       >
         <nav className="flex flex-col gap-1 px-6 pt-8">
           {navLinks.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
+            const active = pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}

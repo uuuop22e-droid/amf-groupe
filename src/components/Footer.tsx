@@ -5,6 +5,8 @@ const footerNav = [
   { href: "/", label: "Accueil" },
   { href: "/services", label: "Nos services" },
   { href: "/entreprise", label: "Notre entreprise" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/methode", label: "Notre méthode" },
   { href: "/contact", label: "Contact" },
   { href: "/devis", label: "Demander un devis" },
 ];
