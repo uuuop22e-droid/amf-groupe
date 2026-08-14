@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Clock, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import DevisForm from "@/components/DevisForm";
+import DevisWizard from "@/components/DevisWizard";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,64 +14,57 @@ const perks = [
   {
     icon: ShieldCheck,
     title: "Sans engagement",
-    text: "Un devis clair, transparent, sans obligation de votre part.",
+    text: "Un devis clair, sans obligation.",
   },
   {
     icon: Clock,
     title: "Réponse rapide",
-    text: "Une réponse personnalisée selon vos besoins, sous peu de jours.",
+    text: "Une réponse personnalisée, sous peu de jours.",
   },
   {
     icon: Phone,
     title: "Un contact direct",
-    text: `Vous pouvez aussi nous joindre au ${siteConfig.phone}.`,
+    text: siteConfig.phone,
   },
 ];
 
 export default function DevisPage() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div className="grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
-        <div>
-          <Reveal>
-            <p className="eyebrow">Demander un devis</p>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
-              Un espace impeccable commence ici.
-            </h1>
-          </Reveal>
-          <Reveal delay={140}>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              Décrivez-nous votre projet en quelques informations : nous
-              vous recontactons avec une offre personnalisée et sans
-              engagement.
-            </p>
-          </Reveal>
-
-          <Reveal delay={200} className="mt-10 flex flex-col gap-4">
-            {perks.map((perk) => (
-              <div key={perk.title} className="flex items-start gap-3.5">
-                <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand">
-                  <perk.icon size={18} />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-ink">
-                    {perk.title}
-                  </span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-muted">
-                    {perk.text}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-
-        <Reveal delay={120}>
-          <DevisForm />
+    <section className="mx-auto max-w-3xl px-6 py-20 lg:py-28">
+      <div className="text-center">
+        <Reveal>
+          <p className="eyebrow justify-center">Demander un devis</p>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
+            Un espace impeccable commence ici.
+          </h1>
+        </Reveal>
+        <Reveal delay={140}>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted">
+            Quelques étapes rapides pour cerner votre besoin : nous vous
+            recontactons avec une offre personnalisée et sans engagement.
+          </p>
         </Reveal>
       </div>
+
+      <Reveal delay={200} className="mx-auto mt-10 flex max-w-lg flex-wrap items-center justify-center gap-x-8 gap-y-3">
+        {perks.map((perk) => (
+          <div key={perk.title} className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand">
+              <perk.icon size={15} />
+            </span>
+            <span className="text-xs text-muted">
+              <span className="block font-semibold text-ink">{perk.title}</span>
+              {perk.text}
+            </span>
+          </div>
+        ))}
+      </Reveal>
+
+      <Reveal delay={280} className="mt-12">
+        <DevisWizard />
+      </Reveal>
     </section>
   );
 }
