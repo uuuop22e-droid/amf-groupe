@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import clsx from "clsx";
 import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,12 +21,12 @@ export default function ServicesPage() {
           <Reveal>
             <p className="eyebrow justify-center">Nos services</p>
           </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
-              Des solutions de nettoyage adaptées à chaque environnement
-              professionnel.
-            </h1>
-          </Reveal>
+          <SplitReveal
+            as="h1"
+            delay={100}
+            className="mt-4 font-display text-4xl leading-tight font-bold text-ink lg:text-5xl"
+            text="Des solutions de nettoyage adaptées à chaque environnement professionnel."
+          />
           <Reveal delay={160}>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted">
               Immeubles, écoles, bureaux, commerces ou cabinets médicaux :
@@ -49,23 +50,22 @@ export default function ServicesPage() {
                   reversed && "lg:[direction:rtl]"
                 )}
               >
-                <Reveal
-                  className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl lg:[direction:ltr]"
-                >
+                <Reveal className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl ring-1 ring-black/[0.06] lg:[direction:ltr]">
                   <Image
                     src={service.image}
                     alt={service.title}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
                   />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-white/10 transition-colors duration-500 group-hover:ring-brand/30" />
                 </Reveal>
 
                 <Reveal
                   delay={120}
                   className="lg:[direction:ltr]"
                 >
-                  <span className="font-display text-sm font-semibold tracking-[0.2em] text-brand">
+                  <span className="font-display text-4xl font-medium text-brand/70">
                     {service.number}
                   </span>
                   <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-ink lg:text-[2.25rem]">
@@ -104,7 +104,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-t border-black/5 bg-brand-dark px-6 py-20 text-center lg:px-10">
+      <section className="border-t border-black/5 bg-ink px-6 py-20 text-center lg:px-10">
         <Reveal className="mx-auto max-w-2xl">
           <h2 className="font-display text-3xl font-bold text-white lg:text-4xl">
             Un besoin qui ne figure pas dans la liste ?

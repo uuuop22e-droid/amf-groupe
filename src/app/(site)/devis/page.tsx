@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Clock, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 import DevisWizard from "@/components/DevisWizard";
 import { siteConfig } from "@/lib/site";
 
@@ -35,11 +36,12 @@ export default function DevisPage() {
         <Reveal>
           <p className="eyebrow justify-center">Demander un devis</p>
         </Reveal>
-        <Reveal delay={80}>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
-            Un espace impeccable commence ici.
-          </h1>
-        </Reveal>
+        <SplitReveal
+          as="h1"
+          delay={100}
+          className="mt-4 font-display text-4xl leading-tight font-bold text-ink lg:text-5xl"
+          text="Un espace impeccable commence ici."
+        />
         <Reveal delay={140}>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted">
             Quelques étapes rapides pour cerner votre besoin : nous vous

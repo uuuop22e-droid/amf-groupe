@@ -81,7 +81,7 @@ export default function ContactForm() {
         <select
           name="prestation"
           defaultValue=""
-          className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
+          className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-all focus:border-brand focus:ring-4 focus:ring-brand/10"
         >
           <option value="" disabled>
             Sélectionnez une prestation
@@ -100,7 +100,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
-          className="resize-none rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
+          className="resize-none rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-all focus:border-brand focus:ring-4 focus:ring-brand/10"
           placeholder="Décrivez-nous votre besoin en quelques mots..."
         />
       </label>
@@ -133,7 +133,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
+        className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-all focus:border-brand focus:ring-4 focus:ring-brand/10"
       />
     </label>
   );

@@ -11,6 +11,9 @@ import {
   ScanSearch,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
+import SpotlightCard from "@/components/SpotlightCard";
+import Counter from "@/components/Counter";
 
 export const metadata: Metadata = {
   title: "Notre entreprise",
@@ -51,9 +54,13 @@ const values = [
   },
 ];
 
-const stats = [
-  { value: "25+", label: "Années d'expérience" },
-  { value: "6/7", label: "Jours d'intervention" },
+type Stat =
+  | { to: number; suffix: string; label: string }
+  | { value: string; label: string };
+
+const stats: Stat[] = [
+  { to: 25, suffix: "+", label: "Années d'expérience" },
+  { to: 6, suffix: "/7", label: "Jours d'intervention" },
   { value: "B2B", label: "Solutions professionnelles" },
   { value: "BXL & WAL", label: "Zone d'intervention" },
 ];
@@ -66,12 +73,12 @@ export default function EntreprisePage() {
           <Reveal>
             <p className="eyebrow justify-center">Notre entreprise</p>
           </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
-              Une entreprise de nettoyage professionnelle, humaine et
-              exigeante.
-            </h1>
-          </Reveal>
+          <SplitReveal
+            as="h1"
+            delay={100}
+            className="mt-4 font-display text-4xl leading-tight font-bold text-ink lg:text-5xl"
+            text="Une entreprise de nettoyage professionnelle, humaine et exigeante."
+          />
           <Reveal delay={160}>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted">
               Depuis plus de 25 ans, AMF Groupe accompagne les entreprises,
@@ -161,35 +168,36 @@ export default function EntreprisePage() {
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {values.map((value, i) => (
-            <Reveal
-              key={value.title}
-              delay={i * 60}
-              className="group rounded-2xl border border-black/5 bg-white p-7 shadow-[0_1px_2px_rgba(16,32,45,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(7,87,165,0.35)]"
-            >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                <value.icon size={20} />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-ink">
-                {value.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                {value.text}
-              </p>
+            <Reveal key={value.title} delay={i * 60}>
+              <SpotlightCard className="group rounded-2xl border border-black/5 bg-white p-7 shadow-[0_1px_2px_rgba(16,32,45,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(169,129,44,0.35)]">
+                <div className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                  <value.icon size={20} />
+                </div>
+                <h3 className="relative mt-5 font-display text-lg font-semibold text-ink">
+                  {value.title}
+                </h3>
+                <p className="relative mt-2.5 text-sm leading-relaxed text-muted">
+                  {value.text}
+                </p>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-black/5 bg-brand-dark px-6 py-16 lg:px-10">
+      <section className="border-y border-black/5 bg-ink px-6 py-16 lg:px-10">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 lg:grid-cols-4">
           {stats.map((stat, i) => (
-            <Reveal
-              key={stat.label}
-              delay={i * 80}
-              className="text-center"
-            >
+            <Reveal key={stat.label} delay={i * 80} className="text-center">
               <p className="font-display text-3xl font-bold text-white lg:text-4xl">
-                {stat.value}
+                {"to" in stat ? (
+                  <>
+                    <Counter to={stat.to} />
+                    {stat.suffix}
+                  </>
+                ) : (
+                  stat.value
+                )}
               </p>
               <p className="mt-2 text-xs uppercase tracking-[0.12em] text-white/60 lg:text-sm">
                 {stat.label}

@@ -18,7 +18,8 @@ const links = [
  * Fully transparent header meant to sit on top of the video entrance
  * experience: just the logo and a hamburger, no background bar. The menu
  * it opens is a small semi-transparent panel (not a full-screen sheet) so
- * the video stays visible behind and around it.
+ * the video stays visible behind and around it. Links stagger in on open,
+ * adapted from React Bits' staggered-menu pattern.
  */
 export default function VideoExperienceHeader() {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ export default function VideoExperienceHeader() {
       <div className="flex items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className="font-display text-sm font-bold tracking-[0.16em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] md:text-base"
+          className="font-display text-sm font-semibold tracking-[0.16em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] md:text-base"
         >
           AMF <span className="text-white/70">GROUPE</span>
         </Link>
@@ -46,17 +47,21 @@ export default function VideoExperienceHeader() {
 
       <div
         className={clsx(
-          "absolute top-[64px] right-6 w-56 origin-top-right rounded-2xl border border-white/15 bg-black/45 p-2 backdrop-blur-md transition-all duration-200 md:right-10",
+          "absolute top-[64px] right-6 w-56 origin-top-right rounded-2xl border border-white/15 bg-black/45 p-2 backdrop-blur-md transition-all duration-300 md:right-10",
           open ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
         )}
       >
         <nav className="flex flex-col">
-          {links.map((link) => (
+          {links.map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10"
+              className={clsx(
+                "rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition-all duration-300 hover:bg-white/10 hover:text-white",
+                open ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"
+              )}
+              style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }}
             >
               {link.label}
             </Link>

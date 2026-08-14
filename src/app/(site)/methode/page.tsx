@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 
 export const metadata: Metadata = {
   title: "Notre méthode",
@@ -57,11 +58,12 @@ export default function MethodePage() {
           <Reveal>
             <p className="eyebrow justify-center">Notre méthode</p>
           </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink lg:text-5xl">
-              Une méthode claire, du premier contact au suivi.
-            </h1>
-          </Reveal>
+          <SplitReveal
+            as="h1"
+            delay={100}
+            className="mt-4 font-display text-4xl leading-tight font-bold text-ink lg:text-5xl"
+            text="Une méthode claire, du premier contact au suivi."
+          />
           <Reveal delay={160}>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted">
               Chaque collaboration démarre par une écoute attentive de vos
@@ -76,13 +78,15 @@ export default function MethodePage() {
         {/* Desktop horizontal timeline */}
         <div className="hidden lg:block">
           <div className="relative grid grid-cols-5 gap-6">
-            <div className="absolute top-6 right-0 left-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+            <Reveal className="draw-line absolute top-6 right-0 left-0 h-px bg-gradient-to-r from-black/15 via-black/15 to-transparent">
+              {null}
+            </Reveal>
             {steps.map((step, i) => (
               <Reveal key={step.number} delay={i * 90} className="relative">
                 <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white text-brand shadow-sm">
                   <step.icon size={20} />
                 </div>
-                <p className="mt-6 font-display text-sm font-semibold tracking-[0.2em] text-brand">
+                <p className="mt-6 font-display text-2xl font-medium text-brand/70">
                   {step.number}
                 </p>
                 <h3 className="mt-2 font-display text-lg font-semibold text-ink">
@@ -109,7 +113,7 @@ export default function MethodePage() {
                 )}
               </div>
               <div className="pt-1.5">
-                <p className="font-display text-sm font-semibold tracking-[0.2em] text-brand">
+                <p className="font-display text-2xl font-medium text-brand/70">
                   {step.number}
                 </p>
                 <h3 className="mt-2 font-display text-lg font-semibold text-ink">
@@ -124,7 +128,7 @@ export default function MethodePage() {
         </div>
       </section>
 
-      <section className="border-t border-black/5 bg-brand-dark px-6 py-20 text-center lg:px-10">
+      <section className="border-t border-black/5 bg-ink px-6 py-20 text-center lg:px-10">
         <Reveal className="mx-auto max-w-2xl">
           <h2 className="font-display text-3xl font-bold text-white lg:text-4xl">
             Prêt à démarrer la première étape ?

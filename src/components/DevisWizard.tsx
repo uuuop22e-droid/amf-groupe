@@ -199,7 +199,7 @@ export default function DevisWizard() {
         Étape {step + 1} / {steps.length} — {steps[step]}
       </p>
 
-      <div>
+      <div key={step} className="animate-fade-up">
         {step === 0 && (
           <fieldset>
             <legend className="mb-5 font-display text-xl font-semibold text-ink">
@@ -306,7 +306,7 @@ export default function DevisWizard() {
               onChange={(e) => setData((d) => ({ ...d, message: e.target.value }))}
               rows={4}
               placeholder="Précisez-nous le contexte de votre demande (facultatif)..."
-              className="w-full resize-none rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
+              className="w-full resize-none rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-all focus:border-brand focus:ring-4 focus:ring-brand/10"
             />
 
             <div className="mt-6 space-y-2 rounded-2xl bg-surface p-5 text-sm text-ink/75">
@@ -377,7 +377,7 @@ function TextField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
+        className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-all focus:border-brand focus:ring-4 focus:ring-brand/10"
       />
     </label>
   );
