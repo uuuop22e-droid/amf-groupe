@@ -1,69 +1,104 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Entreprise de nettoyage professionnel à Bruxelles et en Wallonie",
+  description:
+    "AMF Groupe : la propreté professionnelle, pensée pour votre entreprise. Une équipe de nettoyage fiable et expérimentée à Bruxelles et en Wallonie, disponible 6 jours sur 7.",
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="flex h-dvh flex-col overflow-hidden bg-white">
+      <Header />
+
+      <section className="relative min-h-0 flex-1 overflow-hidden">
+        {/* Desktop / tablet composition */}
+        <div className="hidden h-full md:grid md:grid-cols-2">
+          <div className="flex flex-col justify-center gap-6 px-10 lg:gap-8 lg:px-16 xl:px-24">
+            <Reveal>
+              <p className="eyebrow">AMF Groupe</p>
+            </Reveal>
+            <Reveal delay={80}>
+              <h1 className="text-balance font-display text-[clamp(2rem,3vw+1.1rem,3.5rem)] leading-[1.08] font-bold text-ink">
+                La propreté professionnelle, pensée pour votre entreprise.
+              </h1>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="max-w-md text-[15px] leading-relaxed text-muted lg:text-base">
+                Une entreprise de nettoyage fiable et expérimentée pour les
+                professionnels à Bruxelles et en Wallonie.
+              </p>
+            </Reveal>
+            <Reveal delay={240}>
+              <Link href="/services" className="btn-primary w-fit">
+                Découvrir nos services
+                <ArrowRight size={16} />
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="relative h-full">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/hero-corridor.jpg"
+              alt="Espace professionnel entretenu par AMF Groupe"
+              fill
+              priority
+              sizes="50vw"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06345F]/30 via-transparent to-black/5" />
+            <Reveal
+              delay={360}
+              className="absolute bottom-8 left-8 rounded-2xl bg-white/95 px-5 py-4 shadow-lg backdrop-blur"
+            >
+              <p className="font-display text-2xl font-bold text-brand">
+                25+
+              </p>
+              <p className="text-xs text-muted">ans d&apos;expérience</p>
+            </Reveal>
+          </div>
         </div>
-      </main>
+
+        {/* Mobile composition: full-bleed background, no added height */}
+        <div className="relative flex h-full flex-col md:hidden">
+          <Image
+            src="/images/hero-corridor.jpg"
+            alt="Espace professionnel entretenu par AMF Groupe"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#06345F] via-[#06345F]/60 to-[#06345F]/15" />
+
+          <div className="relative z-10 mt-auto flex flex-col gap-3 px-6 pb-9 [@media(max-height:640px)]:gap-2 [@media(max-height:640px)]:pb-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/80">
+              AMF Groupe
+            </p>
+            <h1 className="text-balance font-display text-[clamp(1.5rem,6.5vw,2.1rem)] leading-[1.14] font-bold text-white">
+              La propreté professionnelle, pensée pour votre entreprise.
+            </h1>
+            <p className="max-w-sm text-sm leading-relaxed text-white/80">
+              Une entreprise de nettoyage fiable et expérimentée à Bruxelles
+              et en Wallonie.
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <Link href="/services" className="btn-primary">
+                Découvrir nos services
+                <ArrowRight size={16} />
+              </Link>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2 text-xs text-white backdrop-blur">
+                <strong>25+</strong> ans d&apos;expérience
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
